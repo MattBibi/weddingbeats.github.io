@@ -219,3 +219,13 @@ footer .logo{font-size:clamp(23px,2.6vw,44px)}
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
   .panel:not([hidden]),.reviews figure:not([hidden]){animation:none}
 }
+/* Keep the resting footer typography and dimensions. Open the guide above the wordmark. */
+.guide-menu{position:relative;line-height:0}
+.guide-menu summary{cursor:pointer;list-style:none}
+.guide-menu summary::-webkit-details-marker{display:none}
+.guide-menu summary:focus-visible{outline:2px solid white;outline-offset:5px}
+.guide-menu summary:hover,.guide-menu[open] summary,.invite a:hover{color:#ffd1ce;text-decoration:underline 1px #ff3643;text-underline-offset:.18em}
+.guide-menu nav{position:absolute;z-index:5;left:0;bottom:calc(100% + 12px);width:min(88vw,385px);max-height:72svh;overflow:auto;padding:10px 22px;background:#151312;border:1px solid #fff6;box-shadow:0 -4px 40px #0009}
+.guide-menu nav a{display:block;font:italic 20px/1.2 var(--book);padding:11px 0}
+.guide-menu nav a+a{border-top:1px solid #fff3}
+.guide-menu nav a:first-child{color:#ff7780}

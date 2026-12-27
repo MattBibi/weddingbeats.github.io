@@ -2,6 +2,7 @@
 // Inline these small files for the first paint. Keep the CSP limited to the built content.
 import {readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
+import {buildGuides,homeMenu} from './guides.mjs';
 const read = file => readFileSync(new URL(file, import.meta.url),'utf8').replaceAll('\r\n','\n');
 let html = read('index.html');
 function embed(element, id, files) {
@@ -18,4 +19,8 @@ const js = embed('script','interactions',['turntable.js','wedding.js']);
 if (!html.includes("default-src 'self';")) throw Error('Missing CSP');
 html = html.replace(/default-src 'self';( style-src 'self' 'sha256-[^']+'; script-src 'self' 'sha256-[^']+';)?/,
   "default-src 'self'; style-src 'self' " + css + "; script-src 'self' " + js + ";");
+const menu=/<!-- guide-start -->[\s\S]*?<!-- guide-end -->/;
+if(!menu.test(html))throw Error('Missing guide menu');
+html=html.replace(menu,()=> '<!-- guide-start -->'+homeMenu()+'<!-- guide-end -->');
+buildGuides(html);
 writeFileSync(new URL('index.html',import.meta.url),html);

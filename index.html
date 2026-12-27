@@ -2,7 +2,7 @@
 <html lang="en-CA">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'sha256-yGSzsDjvSG0Ny7PPJcJ1SVFq/clBbesPYo1Ub7UMUMk='; script-src 'self' 'sha256-RHvv8YUFMY9BE9RH0Gbmcq3w7vqPFH8ZSmZ6PvkxZOM='; connect-src https://ing3bvscz9.execute-api.ca-central-1.amazonaws.com/enquire; img-src 'self' data:; base-uri 'none'; form-action 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'sha256-AOWrf3zrWrngFnMXpn0mAznYFiUpFZhQnDM0YbQlTNM='; script-src 'self' 'sha256-sq4aP3m/g342S1JAWamEr0YeO0l/x7t0v9BUOdKHREg='; connect-src https://ing3bvscz9.execute-api.ca-central-1.amazonaws.com/enquire; img-src 'self' data:; base-uri 'none'; form-action 'self'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Vancouver Wedding DJ | Wedding Beats</title>
   <link rel="preload" href="assets/vows.webp" as="image" fetchpriority="high">
@@ -282,6 +282,16 @@ footer .logo{font-size:clamp(23px,2.6vw,44px)}
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
   .panel:not([hidden]),.reviews figure:not([hidden]){animation:none}
 }
+/* Keep the resting footer typography and dimensions. Open the guide above the wordmark. */
+.guide-menu{position:relative;line-height:0}
+.guide-menu summary{cursor:pointer;list-style:none}
+.guide-menu summary::-webkit-details-marker{display:none}
+.guide-menu summary:focus-visible{outline:2px solid white;outline-offset:5px}
+.guide-menu summary:hover,.guide-menu[open] summary,.invite a:hover{color:#ffd1ce;text-decoration:underline 1px #ff3643;text-underline-offset:.18em}
+.guide-menu nav{position:absolute;z-index:5;left:0;bottom:calc(100% + 12px);width:min(88vw,385px);max-height:72svh;overflow:auto;padding:10px 22px;background:#151312;border:1px solid #fff6;box-shadow:0 -4px 40px #0009}
+.guide-menu nav a{display:block;font:italic 20px/1.2 var(--book);padding:11px 0}
+.guide-menu nav a+a{border-top:1px solid #fff3}
+.guide-menu nav a:first-child{color:#ff7780}
 .chapters.art-ready { --pressing: url("assets/vinyl-aisle.webp"); }
 .wb-deck {
   position: relative;
@@ -421,7 +431,7 @@ footer .logo{font-size:clamp(23px,2.6vw,44px)}
           <path fill="#ed1426" d="M0 0h30v60H0zM90 0h30v60H90zM60 4l-4.8 9.4-5.3-2.7 2.8 14-7.3-7.3-1.5 4.1-8.8-1.9 3.1 9.1-3.8 1.8 13.4 10.7-1.3 4.7 12.6-1.6-.5 11.7h2.8l-.5-11.7 12.6 1.6-1.3-4.7 13.4-10.7-3.8-1.8 3.1-9.1-8.8 1.9-1.5-4.1-7.3 7.3 2.8-14-5.3 2.7Z"/>
         </svg>
       </span>
-      <span class="location"><span aria-hidden="true">Vancouver </span>Wedding DJ</span>
+      <a href="/wedding-dj-vancouver/" class="location" aria-label="Vancouver wedding DJ services"><span aria-hidden="true">Vancouver </span>Wedding DJ</a>
       <a href="#enquire" class="check">Check your date <svg class="arr" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21 21 3 M5 3H21V19"/></svg></a>
     </header>
     <section class="intro" aria-label="Wedding Beats">
@@ -566,7 +576,7 @@ footer .logo{font-size:clamp(23px,2.6vw,44px)}
     <div class="invite">
       <p class="eyebrow">Vancouver, BC, Canada</p>
       <h2 id="ask-title">Tell us about <em>your night.</em></h2>
-      <p>Your Vancouver wedding DJ helps you choose the songs and handles every cue, from your walk down the aisle to your last dance. Share your date to check availability.</p>
+      <p>Your <a href="/wedding-dj-vancouver/">Vancouver wedding DJ</a> helps you <a href="/music-planner/" title="Free wedding music planner">choose the songs</a> and handles every cue, from your <a href="/ceremony-music/">walk down the aisle</a> to your last dance. Share your date to check availability.</p>
     </div>
     <form id="contact" method="post">
       <div class="trap" inert aria-hidden="true"><label>Leave this field blank<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -585,7 +595,17 @@ footer .logo{font-size:clamp(23px,2.6vw,44px)}
     </form>
   </section>
 </main>
-<footer><a class="logo" href="#top">Wedding Beats</a><a href="#top" class="top">Back to top ↑</a></footer>
+<footer><!-- guide-start --><details class="guide-menu">
+  <summary class="logo" aria-label="Wedding Beats wedding planning guides" title="Open wedding planning guides">Wedding Beats</summary>
+  <nav aria-label="Wedding planning"><a href="/music-planner/">Free music planner ↗</a><a href="/wedding-dj-vancouver/">Vancouver wedding DJ</a>
+<a href="/wedding-dj-pricing/">Personalized quotes</a>
+<a href="/ceremony-music/">Ceremony music</a>
+<a href="/first-dance/">First dance</a>
+<a href="/wedding-venues/">Vancouver venues</a>
+<a href="/our-approach/">Our approach</a>
+<a href="/faq/">Questions &amp; answers</a>
+<a href="/real-weddings/">Real weddings</a></nav>
+</details><!-- guide-end --><a href="#top" class="top">Back to top ↑</a></footer>
 <script id="interactions">
 (() => {
   const deck = document.querySelector('.wb-deck');
@@ -731,6 +751,34 @@ footer .logo{font-size:clamp(23px,2.6vw,44px)}
   const wish = $('#wish');
   const song = $('#song');
   const contact = $('#contact');
+  const menu = $('.guide-menu');
+  if(menu){
+    document.addEventListener('click', e => {
+      if (menu.open && !menu.contains(e.target)) menu.open = false;
+    });
+    menu.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary').focus();
+      }
+    });
+  }
+  // Only consume an explicit, recent hand-off from the same tab. Sending still requires the form.
+  if(location.hash === '#enquire') {
+    try {
+      const key = 'wb.enquiry.v1';
+      const plan = JSON.parse(sessionStorage.getItem(key));
+      sessionStorage.removeItem(key);
+      if(plan && Number.isFinite(plan.created) && Math.abs(Date.now()-plan.created) < 120000) {
+        for(const key of ['names','venue','date','song','message']) {
+          const control=contact.elements.namedItem(key);
+          if (typeof plan[key]==='string' && !control.value)
+            control.value=plan[key].slice(0,control.maxLength>0?control.maxLength:10);
+        }
+        wish.value = song.value;
+      }
+    } catch { /* A private browser can disable tab storage. */ }
+  }
   const result = $('.result');
   const submit = $('.send');
   const endpoint = 'https://ing3bvscz9.execute-api.ca-central-1.amazonaws.com/enquire';

@@ -65,6 +65,34 @@
   const wish = $('#wish');
   const song = $('#song');
   const contact = $('#contact');
+  const menu = $('.guide-menu');
+  if(menu){
+    document.addEventListener('click', e => {
+      if (menu.open && !menu.contains(e.target)) menu.open = false;
+    });
+    menu.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && menu.open) {
+        menu.open = false;
+        menu.querySelector('summary').focus();
+      }
+    });
+  }
+  // Only consume an explicit, recent hand-off from the same tab. Sending still requires the form.
+  if(location.hash === '#enquire') {
+    try {
+      const key = 'wb.enquiry.v1';
+      const plan = JSON.parse(sessionStorage.getItem(key));
+      sessionStorage.removeItem(key);
+      if(plan && Number.isFinite(plan.created) && Math.abs(Date.now()-plan.created) < 120000) {
+        for(const key of ['names','venue','date','song','message']) {
+          const control=contact.elements.namedItem(key);
+          if (typeof plan[key]==='string' && !control.value)
+            control.value=plan[key].slice(0,control.maxLength>0?control.maxLength:10);
+        }
+        wish.value = song.value;
+      }
+    } catch { /* A private browser can disable tab storage. */ }
+  }
   const result = $('.result');
   const submit = $('.send');
   const endpoint = 'https://ing3bvscz9.execute-api.ca-central-1.amazonaws.com/enquire';
