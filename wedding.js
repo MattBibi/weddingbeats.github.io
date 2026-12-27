@@ -16,8 +16,10 @@
         if (chapter.height <= height) $('#chapters').scrollIntoView({block:'nearest'});
         else window.scrollBy({top: Math.min(controls.top - 10, heading.bottom - height + 12)});
       }
-    } else if (heading.top < 0 || controls.bottom > height) {
-      window.scrollBy({top: Math.max(controls.bottom - height + 8, heading.top - 16)});
+    } else if (chapter.top < 0 || controls.bottom > height) {
+      // Prioritise the full platter and pivot, keeping the tabs reachable on short screens.
+      const start = Math.max(chapter.top - 12, controls.bottom - height + 8);
+      if (start < -1 || controls.bottom > height) window.scrollBy({top: start});
     }
   }
   function showChapter(index, focus) {
