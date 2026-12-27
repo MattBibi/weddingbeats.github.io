@@ -16,7 +16,26 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .skip:focus{position:fixed;top:1rem;left:1rem;z-index:99;background:#141414;padding:1rem}
 .arr{width:1em;height:1em;stroke:currentColor;stroke-width:1.5;fill:none;flex:none}
 .feature{position:relative;isolation:isolate;overflow:hidden;background:#090909}
-.photograph{position:absolute;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(0deg,#090909,transparent 7.5%),url('assets/vows.webp') no-repeat center top/100% 100%}
+.photograph{
+  --photo:url('assets/vows.webp');
+  --photo-width:100%;
+  --photo-height:100%;
+  --photo-x:50%;
+  --photo-y:0px;
+  position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background:var(--photo) var(--photo-x) var(--photo-y)/var(--photo-width) var(--photo-height) no-repeat;
+}
+/* Continue from the exact middle row of the photo, below the bride's hand.
+   Only the satin scales with the distance to the bottom of the record. */
+.photograph:not(.foreground)::before{
+  content:"";position:absolute;
+  inset:calc(var(--photo-y) + var(--photo-height) * .5) 0 -3.5% 0;
+  background:var(--photo) var(--photo-x) bottom/var(--photo-width) 200% no-repeat;
+}
+.photograph:not(.foreground)::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(to top,#090909 1.5vw,rgba(9,9,9,.76) 5.6vw,transparent 9.8vw);
+}
 .thread,.m-thread{position:absolute;pointer-events:none;left:0;top:0;width:100%;height:calc(var(--opening) + 4.97vw);fill:none;stroke:#ff1826;stroke-width:2.65;stroke-linecap:round}
 /* The foreground follows the bride's arm so the thread passes behind it at any aspect ratio. */
 .foreground{z-index:0;clip-path:polygon(51.10% 31.70%,53.96% 30.04%,55.34% 28.94%,56.72% 27.49%,57.92% 26.45%,59.30% 25.62%,61.69% 24.72%,64.36% 22.79%,68.32% 26.45%,66.02% 28.25%,64.18% 29.70%,62.43% 30.66%,59.94% 31.91%,57.64% 32.73%,54.42% 33.63%,51.29% 34.67%)}
@@ -111,10 +130,25 @@ footer .logo{font-size:clamp(23px,2.6vw,44px)}
 }
 @media(max-width:760px), (max-aspect-ratio: 9/10) {
   :root{--gap:5vw;--opening:max(100svh,164vw)}
-  .feature{background:#090909}
-  .photograph{height:var(--opening);background:
-   linear-gradient(to bottom,#090909,#090909ba 54px,transparent 22%,transparent 34%,rgba(0,0,0,.37) 49%,#090909 84%),
-   url("assets/vows.webp") 95% 52px /auto 108% no-repeat}
+  .photograph{
+    --photo-x:95%;
+    --photo-y:52px;
+    --photo-width:calc(var(--opening) * .81);
+    --photo-height:calc(var(--opening) * 1.08);
+    height:calc(var(--opening) + 87vw);
+  }
+  .photograph:not(.foreground)::before{bottom:-6vw}
+  /* Shade the text and the song request, then reveal the train around the vinyl. */
+  .photograph:not(.foreground)::after{
+    --title-y:calc(var(--opening) * .5);
+    background:linear-gradient(to bottom,
+      #090909,#090909ba 54px,transparent calc(var(--opening) * .22),
+      transparent calc(var(--title-y) - 24vw),rgba(0,0,0,.52) var(--title-y),
+      rgba(0,0,0,.48) calc(var(--title-y) + 25vw),
+      rgba(0,0,0,.62) calc(var(--title-y) + max(47vw,178px)),
+      rgba(0,0,0,.08) var(--opening),transparent calc(var(--opening) + 62vw),
+      #090909 100%);
+  }
   .thread,.foreground{display:none}
   .masthead{height:72px;align-items:flex-start;padding-top:12px}
   .logo{font-size:clamp(23px,5.6vw,37px);letter-spacing:-.055em}
@@ -161,7 +195,8 @@ footer .logo{font-size:clamp(23px,2.6vw,44px)}
 }
 @media(max-width:760px) and (min-aspect-ratio:1/1) {
   :root{--opening:112vw}
-  .photograph{background-size:100% 100%,100% auto}
+  .photograph{--photo-width:100%;--photo-height:133.333vw}
+  .photograph:not(.foreground)::after{--title-y:calc(var(--opening) * .43)}
   .intro h1{font-size:8vw;top:43%}
   .request{top:calc(43% + 24vw);font-size:3.45vw}
   .m-thread{top:calc(43% + 17vw);height:calc(57% - 7.7vw)}
