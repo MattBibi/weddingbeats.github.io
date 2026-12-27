@@ -2,6 +2,7 @@
 <html lang="en-CA">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://ing3bvscz9.execute-api.ca-central-1.amazonaws.com/enquire; img-src 'self' data:; base-uri 'none'; form-action 'self'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Wedding Beats | Vancouver Wedding DJ</title>
   <meta name="description" content="Vancouver wedding DJ for your ceremony, first dance and reception. Tell Wedding Beats about your date, your plans and the songs that feel like you.">
@@ -16,7 +17,7 @@
   <link rel="preload" href="assets/vows.webp" as="image" fetchpriority="high">
   <link rel="preload" href="assets/BodoniModa-400Regular.woff" as="font" type="font/woff" crossorigin>
   <link rel="preload" href="assets/BodoniModa-400Regular_Italic.woff" as="font" type="font/woff" crossorigin>
-  <link href="style.css?v=c8b58436" rel="stylesheet">
+  <link href="style.css?v=7643fba6" rel="stylesheet">
   <link href="turntable.css?v=c1858bdd" rel="stylesheet">
   <script src="turntable.js?v=337bcc1b" defer></script>
   <script src="wedding.js?v=959ad5a8" defer></script>
@@ -150,28 +151,28 @@
       <div class="sr" id="now" role="status" aria-atomic="true"></div>
     </section>
   </div>
-  <aside class="letters" aria-label="Sample testimonials">
+  <aside class="letters" aria-labelledby="notes-title">
     <div class="heading">
-      <h2>Love notes</h2>
-      <p class="eyebrow">Sample testimonials</p>
+      <h2 id="notes-title">Love notes</h2>
+      <p class="eyebrow">From Wedding Beats</p>
     </div>
     <div class="reviews" aria-live="polite" aria-atomic="true">
       <figure>
-        <blockquote>“My sister and I haven’t danced like that since we shared a bedroom.”</blockquote>
-        <figcaption class="eyebrow">Olivia &amp; Max</figcaption>
+        <p>The song you played on the drive home from your first date? Let’s find a place for it.</p>
+        <figcaption class="eyebrow">01 / 03</figcaption>
       </figure>
       <figure hidden>
-        <blockquote>“We sent six songs and a voice note. They understood exactly what we meant.”</blockquote>
-        <figcaption class="eyebrow">Anna &amp; Eli</figcaption>
+        <p>Tell us what your parents danced to at their wedding. Let’s surprise them with it.</p>
+        <figcaption class="eyebrow">02 / 03</figcaption>
       </figure>
       <figure hidden>
-        <blockquote>“My dad said he’d stay for one song. He closed the place down.”</blockquote>
-        <figcaption class="eyebrow">Maya &amp; Daniel</figcaption>
+        <p>While your guests line up outside for the send-off, the dance floor is yours for one last song.</p>
+        <figcaption class="eyebrow">03 / 03</figcaption>
       </figure>
     </div>
     <div class="controls">
-      <button type="button" aria-label="Previous testimonial"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12H1M11 2 1 12l10 10"/></svg></button>
-      <button type="button" aria-label="Next testimonial"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12H23M13 2l10 10-10 10"/></svg></button>
+      <button type="button" aria-label="Previous love note"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12H1M11 2 1 12l10 10"/></svg></button>
+      <button type="button" aria-label="Next love note"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12H23M13 2l10 10-10 10"/></svg></button>
     </div>
   </aside>
   <section class="enquiry" id="enquire" aria-labelledby="ask-title">
