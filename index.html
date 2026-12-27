@@ -2,25 +2,407 @@
 <html lang="en-CA">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://ing3bvscz9.execute-api.ca-central-1.amazonaws.com/enquire; img-src 'self' data:; base-uri 'none'; form-action 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'sha256-yGSzsDjvSG0Ny7PPJcJ1SVFq/clBbesPYo1Ub7UMUMk='; script-src 'self' 'sha256-RHvv8YUFMY9BE9RH0Gbmcq3w7vqPFH8ZSmZ6PvkxZOM='; connect-src https://ing3bvscz9.execute-api.ca-central-1.amazonaws.com/enquire; img-src 'self' data:; base-uri 'none'; form-action 'self'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Wedding Beats | Vancouver Wedding DJ</title>
-  <meta name="description" content="Vancouver wedding DJ for your ceremony, first dance and reception. Tell Wedding Beats about your date, your plans and the songs that feel like you.">
+  <title>Vancouver Wedding DJ | Wedding Beats</title>
+  <link rel="preload" href="assets/vows.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/BodoniModa-400Regular-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/BodoniModa-400Regular_Italic-display.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="description" content="Professional wedding DJ services in Vancouver, BC, Canada. Wedding Beats plans and plays the music for your ceremony, first dance and reception. Check your date.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="theme-color" content="#0b0a0a">
   <link rel="canonical" href="https://weddingbeats.ca/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Wedding Beats · Vancouver Wedding DJ">
-  <meta property="og:description" content="The soundtrack to your special day.">
+  <meta property="og:locale" content="en_CA">
+  <meta property="og:site_name" content="Wedding Beats">
+  <meta property="og:title" content="Vancouver Wedding DJ | Wedding Beats">
+  <meta property="og:description" content="Professional wedding DJ services in Vancouver, BC. We plan the music with you and handle every cue, from your walk down the aisle to your last dance.">
   <meta property="og:image" content="https://weddingbeats.ca/assets/vows.webp">
+  <meta property="og:image:width" content="1086">
+  <meta property="og:image:height" content="1448">
+  <meta property="og:image:alt" content="Newlyweds dancing beneath a mirror ball">
   <meta property="og:url" content="https://weddingbeats.ca/">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg">
-  <link rel="preload" href="assets/vows.webp" as="image" fetchpriority="high">
-  <link rel="preload" href="assets/BodoniModa-400Regular.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="assets/BodoniModa-400Regular_Italic.woff" as="font" type="font/woff" crossorigin>
-  <link href="style.css?v=49d982b7" rel="stylesheet">
-  <link href="turntable.css?v=c1858bdd" rel="stylesheet">
-  <script src="turntable.js?v=337bcc1b" defer></script>
-  <script src="wedding.js?v=959ad5a8" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization", "@id": "https://weddingbeats.ca/#business",
+        "name": "Wedding Beats", "url": "https://weddingbeats.ca/",
+        "description": "Professional wedding DJ services and personalized music planning in Vancouver, British Columbia, Canada.",
+        "areaServed": {"@id": "https://weddingbeats.ca/#vancouver"},
+        "contactPoint": {"@type": "ContactPoint", "contactType": "Wedding enquiries", "url": "https://weddingbeats.ca/#enquire"}
+      },
+      {
+        "@type": "City", "@id": "https://weddingbeats.ca/#vancouver",
+        "name": "Vancouver", "containedInPlace": {
+          "@type": "AdministrativeArea", "name": "British Columbia",
+          "containedInPlace": {"@type": "Country", "name": "Canada"}
+        }
+      },
+      {
+        "@type": "Service", "@id": "https://weddingbeats.ca/#wedding-dj",
+        "name": "Vancouver wedding DJ services", "serviceType": "Wedding DJ and music planning",
+        "description": "Wedding Beats helps couples choose songs, plans the timing of each cue and plays the music for the ceremony, first dance and reception.",
+        "provider": {"@id": "https://weddingbeats.ca/#business"},
+        "areaServed": {"@id": "https://weddingbeats.ca/#vancouver"},
+        "url": "https://weddingbeats.ca/", "image": "https://weddingbeats.ca/assets/vows.webp"
+      },
+      {
+        "@type": "WebSite", "@id": "https://weddingbeats.ca/#website",
+        "name": "Wedding Beats", "url": "https://weddingbeats.ca/", "inLanguage": "en-CA",
+        "publisher": {"@id": "https://weddingbeats.ca/#business"},
+        "about": {"@id": "https://weddingbeats.ca/#wedding-dj"}
+      }
+    ]
+  }
+  </script>
+  <!-- Edit the source CSS and JS, then run node build.mjs to refresh the inline copies. -->
+  <style id="design">
+@font-face{font-family:Bodoni;src:url(assets/BodoniModa-400Regular.woff) format("woff");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:Bodoni;src:url(assets/BodoniModa-400Regular_Italic.woff) format("woff");font-style:italic;font-weight:400;font-display:swap}
+/* Subsets for existing titles. Keep full faces available for future copy. */
+@font-face{font-family:Bodoni;src:url(assets/BodoniModa-400Regular-display.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+20,U+41,U+4A,U+4F,U+54,U+61-65,U+68,U+6B-6F,U+72-75,U+79}
+@font-face{font-family:Bodoni;src:url(assets/BodoniModa-400Regular_Italic-display.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap;unicode-range:U+20,U+2E,U+42,U+4C,U+57,U+61,U+63-69,U+6C,U+6E-70,U+72-77,U+79}
+:root{--cream:#fffaf6;--ink:#0b0a0a;--accent:#ff2433;--display:Bodoni,"Times New Roman",serif;--book:"Times New Roman",Times,serif;--ui:"Helvetica Neue",Arial,sans-serif;--gap:3.6vw;--opening:max(58.4vw,100svh);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--ink);color:var(--cream);-webkit-text-size-adjust:100%}
+body,button,input,textarea,p,h1,h2,figure{font-family:var(--book);font-weight:400;margin:0}
+body{font-size:18px;overflow-wrap:break-word}
+a,button{color:inherit;text-decoration:none;touch-action:manipulation}
+button,input,textarea{font:inherit;color:inherit;border:none;outline-offset:5px;padding:0;border-radius:0;background:transparent}
+button{cursor:pointer}
+button:hover,a:hover{color:#ffd1ce}
+button:disabled{cursor:progress}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,.panel:focus-visible{outline:2px solid #fff;outline-offset:4px}
+::selection{color:#fff;background:#b31a30}
+.sr,.skip:not(:focus),.trap{clip-path:inset(50%);width:1px;height:1px;overflow:hidden;position:absolute;white-space:nowrap}
+.skip:focus{position:fixed;top:1rem;left:1rem;z-index:99;background:#141414;padding:1rem}
+.arr{width:1em;height:1em;stroke:currentColor;stroke-width:1.5;fill:none;flex:none}
+.feature{position:relative;isolation:isolate;overflow:hidden;background:#090909}
+.photograph{
+  --photo:url('assets/vows.webp');
+  --photo-width:100%;
+  --photo-height:100%;
+  --photo-x:50%;
+  --photo-y:0px;
+  position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background:var(--photo) var(--photo-x) var(--photo-y)/var(--photo-width) var(--photo-height) no-repeat;
+}
+/* Continue from the exact middle row of the photo, below the bride's hand.
+   Only the satin scales with the distance to the bottom of the record. */
+.photograph:not(.foreground)::before{
+  content:"";position:absolute;
+  inset:calc(var(--photo-y) + var(--photo-height) * .5) 0 -3.5% 0;
+  background:var(--photo) var(--photo-x) bottom/var(--photo-width) 200% no-repeat;
+}
+.photograph:not(.foreground)::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(to top,#090909 1.5vw,rgba(9,9,9,.76) 5.6vw,transparent 9.8vw);
+}
+.thread,.m-thread{position:absolute;pointer-events:none;left:0;top:0;width:100%;height:calc(var(--opening) + 4.97vw);fill:none;stroke:#ff1826;stroke-width:2.65;stroke-linecap:round}
+/* The foreground follows the bride's arm so the thread passes behind it at any aspect ratio. */
+.foreground{z-index:0;clip-path:polygon(51.10% 31.70%,53.96% 30.04%,55.34% 28.94%,56.72% 27.49%,57.92% 26.45%,59.30% 25.62%,61.69% 24.72%,64.36% 22.79%,68.32% 26.45%,66.02% 28.25%,64.18% 29.70%,62.43% 30.66%,59.94% 31.91%,57.64% 32.73%,54.42% 33.63%,51.29% 34.67%)}
+.m-thread{display:none}
+.masthead,footer{display:flex;align-items:center;justify-content:space-between;margin-inline:var(--gap)}
+.masthead{position:absolute;z-index:4;inset:0 0 auto;height:max(4.91vw,57px);border-bottom:1px solid #fff9}
+.logo{display:inline-block;font-family:var(--display);font-size:max(3.07vw,26px);font-style:italic;white-space:nowrap;line-height:1.3;letter-spacing:-.065em;transform:skewX(-6deg);-webkit-text-stroke:.018em}
+.location,.eyebrow,.clock{font-family:var(--ui);font-size:clamp(10px,.98vw,18px);font-weight:500;letter-spacing:.31em;text-transform:uppercase}
+.location{position:absolute;left:50%;transform:translateX(-50%);letter-spacing:.45em;white-space:nowrap}
+.city{position:absolute;left:.22vw;top:calc(100% + 1vw);display:flex;align-items:center;gap:.8em;font:500 clamp(10px,.86vw,16px)/1 var(--ui);letter-spacing:.31em;text-transform:uppercase}
+.city svg{width:2em;height:1em;display:block;flex:none}
+.check,.top{display:inline-flex;align-items:center;gap:.32em;min-height:44px;font:italic max(1.98vw,18px)/1 var(--book);letter-spacing:-.02em}
+.check .arr{width:.72em;height:.72em;transition:transform .25s}
+.check:hover .arr{transform:translate(.1em,-.1em)}
+.intro{height:var(--opening);position:relative}
+.intro h1,.panel h2,.invite h2,.heading h2{font-family:var(--display);font-weight:400;letter-spacing:-.063em;line-height:1}
+h1 em,h2 em{display:block;font-weight:400}
+.intro h1{position:absolute;left:4vw;top:calc(39.8% - 10.85vw);font-size:5.65vw;white-space:nowrap;line-height:1.008;transform-origin:left top}
+.intro h1 em{letter-spacing:-.061em}
+.request{position:absolute;left:4.35vw;top:52.4%;font:italic max(1.76vw,17px)/1.25 var(--book);text-shadow:0 1px 6px #000}
+.request label{display:block;white-space:nowrap;letter-spacing:-.022em}
+.wish-field{display:flex;align-items:center;margin-top:.55vw;border-bottom:1px solid #fff9;width:max(26.85vw,230px)}
+.wish-field input{width:100%;min-width:0;letter-spacing:-.02em;text-shadow:0 1px 6px #000}
+.wish-field:focus-within{border-color:var(--accent)}
+.wish-field input:focus{outline:none}
+.wish-field button{display:grid;place-items:center end;min-width:44px;height:max(3.5vw,42px);font-size:1.16em}
+.wish-field input::placeholder{color:#fffc;opacity:1}
+.chapters{position:relative;height:64.92vw;min-height:0;scroll-margin-top:1rem}
+.deck-position{position:absolute;left:37.293%;top:0;width:62.615%}
+.moments{position:absolute;left:3.42vw;top:4.55vw;width:34.4vw;z-index:1}
+.panel{width:100%}
+.panel:not([hidden]){animation:reveal .42s ease-out both}
+@keyframes reveal{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.clock{color:#ff3843;font:600 1.62vw/1.24 var(--book);letter-spacing:.135em;word-spacing:.15em;font-variant-numeric:lining-nums}
+.panel h2{margin:1.3vw 0 0 .07vw;font-size:7.94vw;line-height:1.013;white-space:nowrap}
+.panel h2 em{letter-spacing:-.064em}
+.panel figure{width:32.15vw;position:absolute;top:24.36vw;margin-top:0}
+.portrait{display:block;aspect-ratio:348/215;width:100%;overflow:hidden;background-size:312.07% auto;background-position:5.15% 85.81%;background-repeat:no-repeat;background-color:#171616}
+#aisle .portrait{background-image:var(--pressing,none);background-size:305.05% auto;background-position:5.16% 85.1%}
+#first-dance .portrait{background-image:url('assets/first-dance.webp')}
+#shoes-off .portrait{background-image:url('assets/shoes-off.webp')}
+.panel figcaption{margin-top:.9vw;line-height:1.16;font-size:2.02vw;letter-spacing:-.021em;text-wrap:balance;font-style:italic;text-shadow:0 1px 5px #000}
+.tracks{position:absolute;bottom:2.71vw;left:2.65vw;right:2.65vw;display:flex;justify-content:space-between;border-block:1px solid #fffa}
+.tracks button{font-style:italic;display:flex;gap:.61em;align-items:center;justify-content:center;position:relative;min-height:max(4vw,44px);width:30%;font-size:max(2.05vw,18px);letter-spacing:-.022em;transition:color .2s}
+.tracks button span{position:relative}
+.tracks button[aria-selected=true]{color:#ff3643}
+.tracks button[aria-selected=true] span::before{content:"";position:absolute;width:.45em;height:.45em;background:currentColor;border-radius:50%;left:-.86em;top:calc(50% - .225em)}
+.tracks button[aria-selected=true]::after{position:absolute;content:"";height:2px;bottom:-1px;inset-inline:0;background:var(--accent)}
+.tracks button:hover{color:#ff6b75}
+.letters{border-block:1px solid #fffa;display:grid;grid-template-columns:31.5% 1fr auto;align-items:center;gap:4%;padding:3.7vw .8vw;margin-inline:2.65vw}
+.heading h2{font-size:5.6vw;letter-spacing:-.06em;font-style:italic;margin-bottom:.35em}
+.eyebrow{line-height:1.6;font-size:clamp(10px,.86vw,15px);letter-spacing:.25em}
+.heading .eyebrow,.invite .eyebrow{color:#ff5660}
+.reviews{min-height:calc(9.3vw + 2.7em);display:flex;align-items:center}
+.reviews figure:not([hidden]){animation:reveal .3s ease both}
+.reviews figure p{font-size:clamp(23px,2.62vw,62px);line-height:1.13;letter-spacing:-.028em;text-wrap:balance;font-style:italic}
+.reviews figcaption{margin-top:1.4em}
+.controls{display:flex;align-items:center}
+.controls button{display:grid;place-items:center;height:48px;width:48px;font-size:22px}
+.controls button:hover{color:#ff4954}
+.enquiry{display:grid;grid-template-columns:40% 1fr;gap:5%;margin:0 3.6vw;padding:6.2vw 0 7.1vw}
+.invite h2{font-size:6.1vw;margin:2.1vw 0}
+.invite p:not(.eyebrow){max-width:25em;font:italic clamp(18px,1.7vw,32px)/1.38 var(--book);color:#ded9d9;text-wrap:balance}
+#contact{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.7em 1.65em;font-size:clamp(16px,1.3vw,24px)}
+#contact label{display:block;font-size:1.05em}
+#contact small,.hint{font:400 .72em/1.5 var(--ui);color:#bcb8b9}
+#contact input,#contact textarea{display:block;width:100%;min-width:0;min-height:42px;padding:.45em 0;color:var(--cream);line-height:1.28;border-bottom:1px solid #ffffff80}
+#contact input[type=date]{appearance:none;text-align:left;display:block}
+#contact textarea{resize:vertical}
+#contact input:focus,#contact textarea:focus{outline:0;border-color:#ff3643}
+#contact .long{grid-column:1/-1}
+.form-end{display:flex;gap:1.4em;align-items:center}
+.hint{max-width:24em;overflow-wrap:break-word}
+.send{font-size:1.18em;font-style:italic;display:inline-flex;align-items:center;justify-content:center;gap:.7em;padding:.7em 1.4em .76em;background:var(--cream);color:var(--ink);white-space:nowrap;transition:background-color .2s}
+.send .arr{width:.78em;height:.78em}
+.send:hover{background:#ffced2;color:#151314}
+.result{line-height:1.4}
+.result:empty{display:none}
+.result.is-error{color:#ffadb2}
+.result:focus{outline:0}
+footer{border-top:1px solid #fffa;padding-block:1.8vw;margin-inline:2.65vw;padding-inline:.8vw}
+footer .logo{font-size:clamp(23px,2.6vw,44px)}
+.top{font-size:clamp(17px,1.45vw,24px)}
+@media(min-width:761px) and (max-aspect-ratio:5/4){
+  :root{--opening:83vw}
+  .intro h1{top:26.5%}
+  .request{top:50%}
+}
+@media(max-width:950px){
+  .letters .eyebrow{letter-spacing:.18em}
+  .controls button{width:44px}
+  .form-end{flex-direction:column;align-items:start;gap:1em}
+  .hint{max-width:none}
+}
+@media(max-width:760px), (max-aspect-ratio: 9/10) {
+  :root{--gap:5vw;--opening:max(100svh,164vw)}
+  .photograph{
+    --photo-x:95%;
+    --photo-y:52px;
+    --photo-width:calc(var(--opening) * .81);
+    --photo-height:calc(var(--opening) * 1.08);
+    height:calc(var(--opening) + 87vw);
+  }
+  .photograph:not(.foreground)::before{bottom:-6vw}
+  /* Shade the text and the song request, then reveal the train around the vinyl. */
+  .photograph:not(.foreground)::after{
+    --title-y:calc(var(--opening) * .5);
+    background:linear-gradient(to bottom,
+      #090909,#090909ba 54px,transparent calc(var(--opening) * .22),
+      transparent calc(var(--title-y) - 24vw),rgba(0,0,0,.52) var(--title-y),
+      rgba(0,0,0,.48) calc(var(--title-y) + 25vw),
+      rgba(0,0,0,.62) calc(var(--title-y) + max(47vw,178px)),
+      rgba(0,0,0,.08) var(--opening),transparent calc(var(--opening) + 62vw),
+      #090909 100%);
+  }
+  .thread,.foreground{display:none}
+  .masthead{height:72px;align-items:flex-start;padding-top:12px}
+  .logo{font-size:clamp(23px,5.6vw,37px);letter-spacing:-.055em}
+  .city,.location{left:.56vw;top:46px;transform:none;font-size:8px;letter-spacing:.28em;line-height:1.25}
+  .location{left:calc(.56vw + 12.6em)}
+  .location span{display:none}
+  .city svg{width:2.25em;height:1.125em}
+  .check{font-size:clamp(17px,3.4vw,24px);min-height:44px;margin-top:-6px}
+  .intro h1{top:50%;left:5vw;line-height:1.06;font-size:11.5vw;letter-spacing:-.062em;text-shadow:0 1px 12px #0009}
+  .intro h1 em{letter-spacing:-.073em}
+  .request{top:calc(50% + 34vw);left:5.5vw;font-size:clamp(16px,4.45vw,32px);z-index:2}
+  .request label{max-width:78vw;white-space:normal}
+  .wish-field{width:68vw;margin-top:1vw}
+  .m-thread{display:block;top:calc(50% + 24.8vw);height:calc(50% - 15.5vw);stroke-width:1.45}
+  .chapters{position:relative;height:auto;display:flex;flex-direction:column;align-items:stretch}
+  .deck-position{position:relative;inset:auto;width:92vw;margin-inline:auto;order:1}
+  .tracks{order:2;position:relative;inset:auto;margin:3vw var(--gap) 6vw}
+  .tracks button{min-height:52px;font-size:clamp(15px,4.25vw,28px);line-height:1.2;gap:.32em;white-space:nowrap;width:32%}
+  .tracks button[aria-selected=true] span::before{display:none}
+  .tracks button span{font-size:.78em}
+  .moments{order:3;position:relative;inset:auto;width:auto;margin:0 var(--gap) 9vw}
+  .panel{display:grid;grid-template-columns:44% 52%;grid-template-rows:auto 1fr;column-gap:4%;position:relative}
+  .panel[hidden]{display:none}
+  .panel h2{font-size:9vw;line-height:1.09;grid-column:1;grid-row:2;white-space:nowrap;align-self:center;margin:0}
+  .clock{font:600 2.8vw/1.3 var(--book);letter-spacing:.106em;word-spacing:.01em;margin-top:.2em;grid-column:1;grid-row:1}
+  .panel figure{display:contents}
+  br.desktop{display:none}
+  .portrait{grid-column:2;grid-row:1/3;align-self:center}
+  .panel figcaption{grid-column:1/-1;font-size:clamp(18px,4.9vw,34px);line-height:1.28;margin-top:4.4vw}
+  .letters{grid-template-columns:1fr auto;gap:0;align-items:center;padding:8vw 0;margin:0 var(--gap)}
+  .heading h2{font-size:10.4vw}
+  .heading .eyebrow{font-size:10px;letter-spacing:.16em}
+  .controls{grid-row:1;grid-column:2}
+  .reviews{grid-row:2;grid-column:1/-1;align-items:start;margin-top:6vw;min-height:calc(4.6 * max(23px,5.75vw) + 1.9em)}
+  .reviews figure p{font-size:clamp(23px,5.75vw,40px)}
+  .enquiry{display:block;padding:10vw 0 14vw;margin:0 var(--gap)}
+  .invite h2{font-size:12.7vw;margin-block:1.3rem}
+  .invite p:not(.eyebrow){max-width:30em;font-size:clamp(19px,4.5vw,30px)}
+  #contact{margin-top:2.5rem;gap:1.35em;grid-template-columns:1fr;font-size:17px}
+  #contact small,.hint{font-size:.78em}
+  .send{width:100%;font-size:21px}
+  footer{padding-block:17px;margin-inline:var(--gap)}
+}
+@media(min-width:520px) and (max-width:760px), (min-width:520px) and (max-aspect-ratio:9/10) {
+  .masthead{height:90px}
+  .location,.city{top:62px;font-size:10px}
+}
+@media(max-width:760px) and (min-aspect-ratio:1/1) {
+  :root{--opening:112vw}
+  .photograph{--photo-width:100%;--photo-height:133.333vw}
+  .photograph:not(.foreground)::after{--title-y:calc(var(--opening) * .43)}
+  .intro h1{font-size:8vw;top:43%}
+  .request{top:calc(43% + 24vw);font-size:3.45vw}
+  .m-thread{top:calc(43% + 17vw);height:calc(57% - 7.7vw)}
+  .location{display:none}
+}
+@media(max-width:365px){
+  .tracks button span{display:none}
+  .form-end{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+  .panel:not([hidden]),.reviews figure:not([hidden]){animation:none}
+}
+.chapters.art-ready { --pressing: url("assets/vinyl-aisle.webp"); }
+.wb-deck {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 680 / 620;
+  isolation: isolate;
+  pointer-events: none;
+  color: white;
+  --wb-angle: -7.5deg;
+}
+.wb-deck[data-track="1"] { --wb-angle: 0deg; }
+.wb-deck[data-track="2"] { --wb-angle: 5.8deg; }
+.wb-player-art, .wb-pickup {
+  position: absolute;
+  display: block;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+.wb-player-art { filter: drop-shadow(0 9px 12px #000b); }
+.wb-pickup {
+  transform-origin: 91.911765% 13.548387%;
+  transform-box: border-box;
+  transform: rotate(var(--wb-angle)) scale(var(--wb-lift, 1));
+  filter: drop-shadow(1px var(--wb-shadow, 4px) 3px #000c);
+}
+.wb-deck.wb-ready .wb-pickup {
+  transition: transform .48s cubic-bezier(.35,0,.18,1), filter .26s;
+}
+.wb-deck.wb-cue { --wb-lift: 1.014; --wb-shadow: 10px; }
+.wb-deck .wb-plate {
+  appearance: none;
+  display: block;
+  width: 85.294118%;
+  aspect-ratio: 1;
+  height: auto;
+  min-height: 0;
+  position: absolute;
+  inset: 3.709677% auto auto 2.647059%;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  border-radius: 50%;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.wb-deck .wb-plate:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.wb-vinyl, .wb-hub, .wb-vinyl::before, .wb-vinyl::after {
+  display: block;
+  border-radius: 50%;
+  position: absolute;
+}
+.wb-vinyl {
+  inset: 0;
+  overflow: hidden;
+  animation: wb-rotation 9s linear infinite paused;
+}
+.wb-playing .wb-vinyl { animation-play-state: running; }
+@keyframes wb-rotation { to { transform: rotate(1turn); } }
+/* Moving groove detail beneath a fixed light source. */
+.wb-vinyl::before {
+  content: "";
+  inset: .8%;
+  background:
+    repeating-radial-gradient(circle at 50.1% 49.9%, #ffffff0a 0 .2%, #0001 .32% .54%, transparent .68% .98%),
+    conic-gradient(from 26deg, transparent 15%, #fff1 19%, transparent 23% 53%, #ffffff08 56%, transparent 63%);
+}
+.wb-vinyl::after {
+  content: "";
+  inset: 25%;
+  background: #171717 var(--pressing,none) 71.356784% 78.670121% / 374.482759% auto no-repeat;
+}
+.wb-hub {
+  inset: 47.45%;
+  background: radial-gradient(circle at 34% 21%, white 0 6%, #beb8af 13%, #7b7672 26%, #171514 52%, #67605c 64%, #cec4b9 69%, #0a0909 74%);
+  box-shadow: 1px 2px 2px #0008;
+}
+.wb-plate::after {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(36px, 9%, 52px);
+  height: auto;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #161616e6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M6 4h4v16H6zM14 4h4v16h-4z'/%3E%3C/svg%3E") no-repeat center / 47%;
+  box-shadow: inset 0 0 0 1px #fff8;
+  opacity: 0;
+  transition: opacity .2s;
+}
+.wb-deck[data-paused="true"] .wb-plate::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M6 4L21 12 6 20Z'/%3E%3C/svg%3E");
+}
+.wb-plate:focus-visible::after, .wb-plate:active::after { opacity: 1; }
+@media (hover: hover) {
+  .wb-plate:hover::after { opacity: 1; }
+}
+@media (hover: none) {
+  .wb-deck[data-paused="true"] .wb-plate::after { opacity: .88; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wb-deck.wb-ready .wb-pickup, .wb-plate::after { transition: none; }
+}
+/* A static pressing for visitors with scripting disabled. */
+@media (scripting: none) {
+  #aisle .portrait { --pressing: url("assets/vinyl-aisle.webp"); }
+  .wb-deck { background: url("assets/first.webp") 99.75369% 89.7343% / 159.705882% auto no-repeat; }
+  .wb-deck > *, .wb-deck > .wb-plate { display: none; }
+}
+</style>
 </head>
 <body>
 <a href="#chapters" class="skip">Skip to the wedding chapters</a>
@@ -33,7 +415,13 @@
     <div class="photograph foreground" aria-hidden="true"></div>
     <header class="masthead">
       <a class="logo" href="#top" aria-label="Wedding Beats home">Wedding Beats</a>
-      <span class="location">Vancouver Wedding DJ</span>
+      <span class="city">Vancouver
+        <svg aria-hidden="true" width="24" height="12" viewBox="0 0 120 60" focusable="false">
+          <path fill="#fff" d="M0 0h120v60H0z"/>
+          <path fill="#ed1426" d="M0 0h30v60H0zM90 0h30v60H90zM60 4l-4.8 9.4-5.3-2.7 2.8 14-7.3-7.3-1.5 4.1-8.8-1.9 3.1 9.1-3.8 1.8 13.4 10.7-1.3 4.7 12.6-1.6-.5 11.7h2.8l-.5-11.7 12.6 1.6-1.3-4.7 13.4-10.7-3.8-1.8 3.1-9.1-8.8 1.9-1.5-4.1-7.3 7.3 2.8-14-5.3 2.7Z"/>
+        </svg>
+      </span>
+      <span class="location"><span aria-hidden="true">Vancouver </span>Wedding DJ</span>
       <a href="#enquire" class="check">Check your date <svg class="arr" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 21 21 3 M5 3H21V19"/></svg></a>
     </header>
     <section class="intro" aria-label="Wedding Beats">
@@ -54,7 +442,7 @@
 <div class="wb-deck" data-track="0">
   <svg class="wb-player-art" viewBox="405 743 680 620" aria-hidden="true" focusable="false">
     <defs>
-      <image id="wb-print" href="assets/first.webp" width="1086" height="1448" />
+      <image id="wb-print" data-src="assets/vinyl-aisle.webp" width="1086" height="1448" />
       <clipPath id="wb-platter"><circle cx="713" cy="1056" r="287.5" /></clipPath>
       <clipPath id="wb-reflection"><path d="M713 732V1380H1020V732Z" /></clipPath>
       <radialGradient id="wb-platter-rim">
@@ -155,7 +543,7 @@
     <div class="heading">
       <h2 id="notes-title">Love notes</h2>
     </div>
-    <div class="reviews" aria-live="polite" aria-atomic="true">
+    <div class="reviews" data-nosnippet aria-live="polite" aria-atomic="true">
       <figure>
         <p>“My sister and I haven’t danced like that since we shared a bedroom.”</p>
         <figcaption class="eyebrow">Olivia &amp; Max</figcaption>
@@ -176,9 +564,9 @@
   </aside>
   <section class="enquiry" id="enquire" aria-labelledby="ask-title">
     <div class="invite">
-      <p class="eyebrow">Vancouver, BC</p>
+      <p class="eyebrow">Vancouver, BC, Canada</p>
       <h2 id="ask-title">Tell us about <em>your night.</em></h2>
-      <p>Share your date and your plans. We’ll be in touch about availability.</p>
+      <p>Your Vancouver wedding DJ helps you choose the songs and handles every cue, from your walk down the aisle to your last dance. Share your date to check availability.</p>
     </div>
     <form id="contact" method="post">
       <div class="trap" inert aria-hidden="true"><label>Leave this field blank<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -198,5 +586,215 @@
   </section>
 </main>
 <footer><a class="logo" href="#top">Wedding Beats</a><a href="#top" class="top">Back to top ↑</a></footer>
+<script id="interactions">
+(() => {
+  const deck = document.querySelector('.wb-deck');
+  if (!deck) return;
+  const plate = deck.querySelector('.wb-plate');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = motion.matches;
+  let visible = !('IntersectionObserver' in window);
+  let swivel, lower;
+
+  // The record, stylus and aisle photograph share a lossless image. Give the
+  // hero first use of the connection unless the visitor goes straight to the deck.
+  const print = deck.querySelector('#wb-print');
+  const chapters = deck.closest('.chapters');
+  function loadArtwork() {
+    if (print.hasAttribute('href')) return;
+    print.setAttribute('href', print.dataset.src);
+    chapters.classList.add('art-ready');
+  }
+  if (location.hash || window.scrollY || document.readyState === 'complete') loadArtwork();
+  else window.addEventListener('load', () => requestAnimationFrame(loadArtwork), { once:true });
+  let warmed = false;
+  function prepareChapters() {
+    loadArtwork();
+    if (warmed || navigator.connection?.saveData) return;
+    warmed = true;
+    for (const name of ['first-dance', 'shoes-off']) {
+      const preview = new Image();
+      preview.decoding = 'async';
+      preview.fetchPriority = 'low';
+      preview.src = 'assets/' + name + '.webp';
+    }
+  }
+
+  function sync() {
+    deck.classList.toggle('wb-playing', visible && !paused && !document.hidden);
+    deck.dataset.paused = String(paused);
+    plate.setAttribute('aria-label', paused ? 'Start record rotation' : 'Pause record rotation');
+  }
+  function setPaused(value) {
+    paused = Boolean(value);
+    sync();
+  }
+  function select(index) {
+    if (![0, 1, 2].includes(index)) return;
+    loadArtwork();
+    clearTimeout(swivel);
+    clearTimeout(lower);
+    const place = () => { deck.dataset.track = String(index); };
+    // Keep the fixed pivot in place even when a new selection interrupts a cue.
+    if (!motion.matches && visible && !document.hidden && Number(deck.dataset.track) !== index) {
+      deck.classList.add('wb-ready', 'wb-cue');
+      swivel = setTimeout(place, 140);
+      lower = setTimeout(() => deck.classList.remove('wb-cue'), 600);
+    } else {
+      deck.classList.remove('wb-cue');
+      place();
+    }
+  }
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      const entry = entries[entries.length - 1];
+      visible = entry.isIntersecting && entry.intersectionRatio > 0;
+      if (visible) prepareChapters();
+      sync();
+    }, { threshold: [0, .001] });
+    observer.observe(deck);
+  }
+  window.addEventListener('scroll', loadArtwork, { once:true, passive:true });
+  document.addEventListener('visibilitychange', sync);
+  if (motion.addEventListener) motion.addEventListener('change', () => setPaused(motion.matches));
+  plate.addEventListener('click', () => setPaused(!paused));
+  plate.disabled = false;
+  sync();
+  window.setTurntableTrack = select;
+  window.setTurntablePaused = setPaused;
+  window.isTurntablePaused = () => paused;
+})();
+(() => {
+  'use strict';
+  const $ = (s) => document.querySelector(s);
+  const tabs = [...document.querySelectorAll('[role="tab"]')];
+  const panels = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+  const now = $('#now');
+  let active = 0;
+  function keepChapterInView() {
+    const controls = $('.tracks').getBoundingClientRect();
+    const heading = $('.moments').getBoundingClientRect();
+    const chapter = $('#chapters').getBoundingClientRect();
+    const height = window.innerHeight;
+    // On phones the text follows the tabs. Keep the record visible whenever it fits.
+    if (heading.top > controls.top) {
+      if (heading.bottom > height || controls.top < 0) {
+        if (chapter.height <= height) $('#chapters').scrollIntoView({block:'nearest'});
+        else window.scrollBy({top: Math.min(controls.top - 10, heading.bottom - height + 12)});
+      }
+    } else if (chapter.top < 0 || controls.bottom > height) {
+      // Prioritise the full platter and pivot, keeping the tabs reachable on short screens.
+      const start = Math.max(chapter.top - 12, controls.bottom - height + 8);
+      if (start < -1 || controls.bottom > height) window.scrollBy({top: start});
+    }
+  }
+  function showChapter(index, focus) {
+    const next = (index + tabs.length) % tabs.length;
+    tabs.forEach((tab, i) => {
+      tab.setAttribute('aria-selected', String(i === next));
+      tab.tabIndex = i === next ? 0 : -1;
+      panels[i].hidden = i !== next;
+    });
+    if (focus) tabs[next].focus({preventScroll: true});
+    if (next === active) return;
+    active = next;
+    window.setTurntableTrack(next);
+    now.textContent = panels[next].querySelector('h2').textContent + ' ' + panels[next].querySelector('figcaption').textContent;
+  }
+  tabs.forEach((button, i) => {
+    button.addEventListener('click', () => {
+      showChapter(i);
+      keepChapterInView();
+    });
+    button.addEventListener('keydown', e => {
+      const move = {ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:tabs.length-1};
+      if (!Object.hasOwn(move, e.key)) return;
+      e.preventDefault();
+      showChapter(move[e.key], true);
+      keepChapterInView();
+    });
+  });
+  const current = panels.findIndex(p => '#' + p.id === location.hash);
+  if (current > 0) {
+    showChapter(current);
+    $('#chapters').scrollIntoView({behavior:'instant'});
+  }
+  const reviews = [...document.querySelectorAll('.reviews figure')];
+  let quote = 0;
+  document.querySelectorAll('.controls button').forEach((button, i) => {
+    button.addEventListener('click', () => {
+      quote = (quote + (i ? 1 : -1) + reviews.length) % reviews.length;
+      reviews.forEach((item, j) => item.hidden = j !== quote);
+    });
+  });
+  const intro = $('.request');
+  const wish = $('#wish');
+  const song = $('#song');
+  const contact = $('#contact');
+  const result = $('.result');
+  const submit = $('.send');
+  const endpoint = 'https://ing3bvscz9.execute-api.ca-central-1.amazonaws.com/enquire';
+  function transfer() {
+    song.value = wish.value;
+  }
+  wish.addEventListener('input', transfer);
+  song.addEventListener('input', () => { wish.value = song.value; });
+  intro.addEventListener('submit', event => {
+    event.preventDefault();
+    transfer();
+    $('#enquire').scrollIntoView();
+    $('#names').focus({preventScroll:true});
+  });
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    year:'numeric', month:'2-digit', day:'2-digit', timeZone:'America/Vancouver'
+  }).formatToParts(new Date());
+  contact.elements.date.min = ['year','month','day'].map(type => parts.find(item=>item.type === type).value).join('-');
+  const nameInput = $('#names');
+  nameInput.addEventListener('input', () => nameInput.setCustomValidity(''));
+  const email = contact.elements.email;
+  email.addEventListener('input', () => email.setCustomValidity(''));
+  let sending = false;
+  function report(message, failed) {
+    result.classList.toggle('is-error', Boolean(failed));
+    result.textContent = message;
+  }
+  contact.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (sending) return;
+    const fields = Object.fromEntries(new FormData(contact));
+    for (const key of Object.keys(fields)) fields[key] = fields[key].trim();
+    if (!fields.names) nameInput.setCustomValidity('Please enter your names.');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(fields.email)) email.setCustomValidity('Please enter a complete email address.');
+    if (!contact.reportValidity()) return;
+    sending = true;
+    submit.disabled = true;
+    contact.setAttribute('aria-busy','true');
+    report('Sending your enquiry…');
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 16000);
+    try {
+      const response = await fetch(endpoint, {
+        method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(fields),
+        signal:controller.signal, referrerPolicy:'strict-origin', credentials:'omit'
+      });
+      if (response.status === 429) return report('Please wait a moment before trying again.', true);
+      if (response.status === 400) return report('Please check your details and try again.', true);
+      if (!response.ok || (await response.json()).ok !== true) throw new Error('Unconfirmed request');
+      report('Thank you! Your enquiry is on its way. We’ll be in touch by email to confirm availability.');
+      contact.reset();
+      wish.value = '';
+    } catch {
+      report('We couldn’t confirm delivery. Your details are still here. Please try again in a moment.', true);
+    } finally {
+      clearTimeout(timer);
+      sending = false;
+      submit.disabled = false;
+      contact.removeAttribute('aria-busy');
+      result.focus({preventScroll:true});
+      result.scrollIntoView({block:'nearest'});
+    }
+  });
+})();
+</script>
 </body>
 </html>

@@ -1,3 +1,4 @@
+.chapters.art-ready { --pressing: url("assets/vinyl-aisle.webp"); }
 .wb-deck {
   position: relative;
   width: 100%;
@@ -75,7 +76,7 @@
 .wb-vinyl::after {
   content: "";
   inset: 25%;
-  background: #171717 url("assets/first.webp") 71.356784% 78.670121% / 374.482759% auto no-repeat;
+  background: #171717 var(--pressing,none) 71.356784% 78.670121% / 374.482759% auto no-repeat;
 }
 .wb-hub {
   inset: 47.45%;
@@ -110,4 +111,10 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .wb-deck.wb-ready .wb-pickup, .wb-plate::after { transition: none; }
+}
+/* A static pressing for visitors with scripting disabled. */
+@media (scripting: none) {
+  #aisle .portrait { --pressing: url("assets/vinyl-aisle.webp"); }
+  .wb-deck { background: url("assets/first.webp") 99.75369% 89.7343% / 159.705882% auto no-repeat; }
+  .wb-deck > *, .wb-deck > .wb-plate { display: none; }
 }

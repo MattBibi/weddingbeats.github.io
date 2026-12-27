@@ -1,5 +1,8 @@
 @font-face{font-family:Bodoni;src:url(assets/BodoniModa-400Regular.woff) format("woff");font-style:normal;font-weight:400;font-display:swap}
 @font-face{font-family:Bodoni;src:url(assets/BodoniModa-400Regular_Italic.woff) format("woff");font-style:italic;font-weight:400;font-display:swap}
+/* Subsets for existing titles. Keep full faces available for future copy. */
+@font-face{font-family:Bodoni;src:url(assets/BodoniModa-400Regular-display.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+20,U+41,U+4A,U+4F,U+54,U+61-65,U+68,U+6B-6F,U+72-75,U+79}
+@font-face{font-family:Bodoni;src:url(assets/BodoniModa-400Regular_Italic-display.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap;unicode-range:U+20,U+2E,U+42,U+4C,U+57,U+61,U+63-69,U+6C,U+6E-70,U+72-77,U+79}
 :root{--cream:#fffaf6;--ink:#0b0a0a;--accent:#ff2433;--display:Bodoni,"Times New Roman",serif;--book:"Times New Roman",Times,serif;--ui:"Helvetica Neue",Arial,sans-serif;--gap:3.6vw;--opening:max(58.4vw,100svh);color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--ink);color:var(--cream);-webkit-text-size-adjust:100%}
@@ -45,6 +48,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .logo{display:inline-block;font-family:var(--display);font-size:max(3.07vw,26px);font-style:italic;white-space:nowrap;line-height:1.3;letter-spacing:-.065em;transform:skewX(-6deg);-webkit-text-stroke:.018em}
 .location,.eyebrow,.clock{font-family:var(--ui);font-size:clamp(10px,.98vw,18px);font-weight:500;letter-spacing:.31em;text-transform:uppercase}
 .location{position:absolute;left:50%;transform:translateX(-50%);letter-spacing:.45em;white-space:nowrap}
+.city{position:absolute;left:.22vw;top:calc(100% + 1vw);display:flex;align-items:center;gap:.8em;font:500 clamp(10px,.86vw,16px)/1 var(--ui);letter-spacing:.31em;text-transform:uppercase}
+.city svg{width:2em;height:1em;display:block;flex:none}
 .check,.top{display:inline-flex;align-items:center;gap:.32em;min-height:44px;font:italic max(1.98vw,18px)/1 var(--book);letter-spacing:-.02em}
 .check .arr{width:.72em;height:.72em;transition:transform .25s}
 .check:hover .arr{transform:translate(.1em,-.1em)}
@@ -72,9 +77,9 @@ h1 em,h2 em{display:block;font-weight:400}
 .panel h2 em{letter-spacing:-.064em}
 .panel figure{width:32.15vw;position:absolute;top:24.36vw;margin-top:0}
 .portrait{display:block;aspect-ratio:348/215;width:100%;overflow:hidden;background-size:312.07% auto;background-position:5.15% 85.81%;background-repeat:no-repeat;background-color:#171616}
-#aisle .portrait{background-image:url('assets/aisle.webp');background-size:305.05% auto;background-position:5.16% 85.1%}
-#first-dance .portrait{background-image:url('assets/first.webp')}
-#shoes-off .portrait{background-image:url('assets/dance.webp')}
+#aisle .portrait{background-image:var(--pressing,none);background-size:305.05% auto;background-position:5.16% 85.1%}
+#first-dance .portrait{background-image:url('assets/first-dance.webp')}
+#shoes-off .portrait{background-image:url('assets/shoes-off.webp')}
 .panel figcaption{margin-top:.9vw;line-height:1.16;font-size:2.02vw;letter-spacing:-.021em;text-wrap:balance;font-style:italic;text-shadow:0 1px 5px #000}
 .tracks{position:absolute;bottom:2.71vw;left:2.65vw;right:2.65vw;display:flex;justify-content:space-between;border-block:1px solid #fffa}
 .tracks button{font-style:italic;display:flex;gap:.61em;align-items:center;justify-content:center;position:relative;min-height:max(4vw,44px);width:30%;font-size:max(2.05vw,18px);letter-spacing:-.022em;transition:color .2s}
@@ -152,7 +157,10 @@ footer .logo{font-size:clamp(23px,2.6vw,44px)}
   .thread,.foreground{display:none}
   .masthead{height:72px;align-items:flex-start;padding-top:12px}
   .logo{font-size:clamp(23px,5.6vw,37px);letter-spacing:-.055em}
-  .location{left:.56vw;top:46px;transform:none;font-size:8px;letter-spacing:.28em}
+  .city,.location{left:.56vw;top:46px;transform:none;font-size:8px;letter-spacing:.28em;line-height:1.25}
+  .location{left:calc(.56vw + 12.6em)}
+  .location span{display:none}
+  .city svg{width:2.25em;height:1.125em}
   .check{font-size:clamp(17px,3.4vw,24px);min-height:44px;margin-top:-6px}
   .intro h1{top:50%;left:5vw;line-height:1.06;font-size:11.5vw;letter-spacing:-.062em;text-shadow:0 1px 12px #0009}
   .intro h1 em{letter-spacing:-.073em}
@@ -191,7 +199,7 @@ footer .logo{font-size:clamp(23px,2.6vw,44px)}
 }
 @media(min-width:520px) and (max-width:760px), (min-width:520px) and (max-aspect-ratio:9/10) {
   .masthead{height:90px}
-  .location{top:62px;font-size:10px}
+  .location,.city{top:62px;font-size:10px}
 }
 @media(max-width:760px) and (min-aspect-ratio:1/1) {
   :root{--opening:112vw}
