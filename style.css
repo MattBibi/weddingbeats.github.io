@@ -229,3 +229,39 @@ footer .logo{font-size:clamp(23px,2.6vw,44px)}
 .guide-menu nav a{display:block;font:italic 20px/1.2 var(--book);padding:11px 0}
 .guide-menu nav a+a{border-top:1px solid #fff3}
 .guide-menu nav a:first-child{color:#ff7780}
+
+/* Guest requests, with a sample dedication and a printable keepsake. */
+.songbook{margin-inline:var(--gap);padding:3.8vw 0 6.75vw;display:grid;grid-template-columns:48% 46%;gap:6%;align-items:center}
+.songbook-copy{max-width:43em}
+.songbook .eyebrow{color:#ff6770}
+.songbook h2{font:400 clamp(52px,6.35vw,142px)/1.01 var(--display);letter-spacing:-.061em;margin:.28em 0 .38em}
+.songbook-copy>p:not(.eyebrow,.songbook-free){color:#e9e3df;max-width:33em;font:400 clamp(18px,1.59vw,32px)/1.38 var(--book);letter-spacing:-.009em;text-wrap:pretty;margin-top:.86em}
+.songbook-copy strong{font-weight:400;color:#ff8b92;font-style:italic;white-space:nowrap}
+.songbook-start{display:inline-flex;align-items:center;gap:.75em;background:var(--cream);color:var(--ink);padding:.77em 1.1em;min-height:48px;font:italic clamp(19px,1.7vw,31px)/1.14 var(--book);margin:1.45em 0 .58em}
+.songbook-start:hover{color:var(--ink);background:#ffdfdd}
+.songbook-start svg{width:.78em;height:.78em}
+.songbook-free{font:400 clamp(14px,1vw,20px)/1.45 var(--ui);color:#d1c9c8}
+.songbook-sample{width:100%;min-width:0;justify-self:center;text-align:center}
+.songbook-sample>a{display:block}
+.songbook-art{display:block;position:relative;width:100%;aspect-ratio:1/.99;container-type:inline-size}
+.songbook-art img{display:block;width:69%;height:auto;position:absolute;right:7%;top:3%;transform:rotate(6deg);box-shadow:0 1.2em 3em #0009}
+.request-example{display:block;position:absolute;left:2%;bottom:3%;width:47%;background:#fffaf6;color:#181414;text-align:left;box-shadow:0 1em 2em #08050580,0 0 0 1px #211f1f18;transform:rotate(-5deg);font-size:2.8cqw;padding:0 1.19em 1.28em;line-height:1.22}
+.request-example>span{display:block}
+.example-top{font:400 1.99em/1.1 var(--display);letter-spacing:-.05em;padding:1.34em .6em .45em;margin-inline:-.6em;background:linear-gradient(0deg,#000c,#0001),url('assets/vows.webp') 57% 23%/cover;color:white}
+.request-example .example-status{display:flex;align-items:center;gap:.6em;font:600 .74em/1.38 var(--ui);letter-spacing:.058em;text-transform:uppercase;color:#b31124;margin:1.48em 0 .85em}
+.example-status:before{content:"";background:currentColor;width:.58em;height:.58em;border-radius:50%}
+.example-title{font:400 1.48em/1.15 var(--display);letter-spacing:-.05em}
+.example-artist,.example-from{font:400 .81em/1.45 var(--ui);color:#625453;margin-top:.35em}
+.example-note{margin:.74em 0 .55em;border-top:1px solid #dccfcb;padding-top:.7em;font-style:italic;line-height:1.24}
+.example-from{color:#ae0d24}
+.songbook-preview{font:italic clamp(18px,1.5vw,30px)/1.25 var(--book);display:inline-flex;align-items:center;gap:.5em;padding:1.25em 0 .42em;border-bottom:1px solid #ff4352}
+.songbook-preview span{font:500 .64em var(--ui);letter-spacing:.09em;color:#e4dcd9}
+.songbook-preview .arr{width:.74em;height:.74em}
+@media(max-width:760px),(max-aspect-ratio:9/10){
+  .songbook{display:block;margin-top:0;padding:10vw 0 11vw;border-top:1px solid #fffa}
+  .songbook h2{font-size:clamp(50px,12.5vw,100px);margin-block:.4em}
+  .songbook-copy>p:not(.eyebrow,.songbook-free){font-size:clamp(19px,4.4vw,26px)}
+  .songbook-start{font-size:clamp(18px,4.8vw,25px);width:100%;justify-content:space-between;padding-inline:1em}
+  .songbook-sample{max-width:515px;margin:10vw auto 0}
+  .request-example{font-size:3.18cqw;width:52%}
+}
