@@ -13,7 +13,7 @@ const nav = active=>all.map(p=>`<a href="/${p.slug}/"${p.slug===active?' aria-cu
 export function homeMenu() {
   return `<details class="guide-menu">
   <summary class="logo" aria-label="Wedding Beats wedding planning guides" title="Open wedding planning guides">Wedding Beats</summary>
-  <nav aria-label="Wedding planning"><a href="/music-planner/">Free music planner ↗</a>${nav().split('\n').slice(0,-1).join('\n')}</nav>
+  <nav aria-label="Wedding planning"><a href="/music-planner/">Free music planner ↗</a><a href="/requests/">Free guest song requests ↗</a>${nav().split('\n').slice(0,-1).join('\n')}</nav>
 </details>`;
 }
 function article(g) {

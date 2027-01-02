@@ -1,0 +1,473 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  Wedding Beats request pages in ca-central-1. One distribution serves a private
+  static origin and a same-origin API. Only the wildcard DNS records belong to
+  this stack. Leave the apex, www, mail and existing named records intact.
+Metadata:
+  AWSToolsMetrics:
+    AWSAgentToolkit: aws-cloudformation@3
+  com.aws.cloudformation.Context:
+    arch: CloudFront routes /api/* to HTTP API v2 and everything else to S3.
+    must:
+      - Keep the dashboard and public pages on the same version of the app.
+      - Only publish after uploading the static assets and verifying SES.
+
+Parameters:
+  CodeBucket:
+    Type: String
+    Description: Existing Lambda package bucket in this deployment region.
+    AllowedPattern: '^[a-z0-9][a-z0-9.\-]{1,61}[a-z0-9]$'
+  CodeKey:
+    Type: String
+    Description: Unique S3 object key for this release, with app.py at the ZIP root.
+    MinLength: 1
+    MaxLength: 1024
+  OriginGuard:
+    Type: String
+    NoEcho: true
+    Description: Random URL-safe value generated for this stack. Preserve on updates.
+    MinLength: 32
+    MaxLength: 128
+    AllowedPattern: '^[A-Za-z0-9_-]+$'
+  PublishDNS:
+    Type: String
+    AllowedValues: ['false', 'true']
+    Default: 'false'
+    Description: Attach the domain, add the wildcard aliases and enable scheduled work.
+  CertificateArn:
+    Type: String
+    Default: ''
+    AllowedPattern: '^$|^arn:aws:acm:us-east-1:[0-9]{12}:certificate/[0-9a-fA-F-]{36}$'
+    Description: Issued us-east-1 ACM certificate covering *.weddingbeats.ca.
+  HostedZoneId:
+    Type: String
+    Default: ''
+    AllowedPattern: '^$|^Z[A-Z0-9]+$'
+    Description: Public weddingbeats.ca zone ID, without /hostedzone/.
+  Sender:
+    Type: String
+    Default: info@weddingbeats.ca
+    AllowedPattern: '^[A-Za-z0-9._+-]+@weddingbeats\.ca$'
+    Description: Address on the verified sending domain.
+  SESRegion:
+    Type: String
+    Default: ca-central-1
+    AllowedPattern: '^[a-z]{2}(-[a-z]+)+-[0-9]+$'
+    Description: AWS Region where the sending identity is verified.
+
+Rules:
+  PublishRequiresDomain:
+    RuleCondition: !Equals [!Ref PublishDNS, 'true']
+    Assertions:
+      - Assert: !Not [!Equals [!Ref CertificateArn, '']]
+        AssertDescription: A validated wildcard certificate is required for publication.
+      - Assert: !Not [!Equals [!Ref HostedZoneId, '']]
+        AssertDescription: A Route 53 hosted zone ID is required for publication.
+
+Conditions:
+  Publish: !Equals [!Ref PublishDNS, 'true']
+
+Resources:
+  Data:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Single authoritative store for wedding pages, request order and login state.
+        must:
+          - Keep expiry checks and explicit wedding deletion in the application. TTL cleanup is asynchronous.
+          - Preserve data across stack replacement and rollback.
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: pk
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pk
+          KeyType: HASH
+      TimeToLiveSpecification:
+        AttributeName: ttl
+        Enabled: true
+      # DynamoDB encrypts with its AWS-owned key by default.
+
+  Assets:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Static application only. Noncurrent versions allow short-term rollback.
+        must:
+          - Never publish email addresses, sessions, guest data or generated PDF files to this bucket.
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        IgnorePublicAcls: true
+        BlockPublicPolicy: true
+        RestrictPublicBuckets: true
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      VersioningConfiguration:
+        Status: Enabled
+      LifecycleConfiguration:
+        Rules:
+          - Id: PruneOldReleases
+            Status: Enabled
+            NoncurrentVersionExpiration:
+              NoncurrentDays: 14
+
+  AppLogs:
+    Type: AWS::Logs::LogGroup
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Short retention for operational errors. No HTTP or CloudFront request logs.
+        must:
+          - Never log raw events, notes, links, tokens or email bodies.
+    Properties:
+      LogGroupName: !Sub '/weddingbeats/${AWS::StackName}/app'
+      RetentionInDays: 7
+
+  AppRole:
+    Type: AWS::IAM::Role
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Minimum table, sender identity and function log stream permissions.
+        must:
+          - Keep the sender constrained to the verified address.
+          - Keep DynamoDB access scoped to the wedding table.
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: WeddingRequests
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Sid: Table
+                Effect: Allow
+                Action:
+                  - dynamodb:GetItem
+                  - dynamodb:PutItem
+                  - dynamodb:UpdateItem
+                  - dynamodb:DeleteItem
+                  - dynamodb:ConditionCheckItem
+                  - dynamodb:Scan
+                Resource: !GetAtt Data.Arn
+              - Sid: TransactionalMail
+                Effect: Allow
+                Action: [ses:SendEmail, ses:SendRawEmail]
+                Resource:
+                  - !Sub 'arn:${AWS::Partition}:ses:${SESRegion}:${AWS::AccountId}:identity/weddingbeats.ca'
+                  - !Sub 'arn:${AWS::Partition}:ses:${SESRegion}:${AWS::AccountId}:identity/${Sender}'
+                Condition:
+                  StringEquals:
+                    ses:FromAddress: !Ref Sender
+              - Sid: AppLogging
+                Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !GetAtt AppLogs.Arn
+
+  App:
+    Type: AWS::Lambda::Function
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: HTTP requests and scheduled mail share one deployment and lifecycle implementation.
+        must:
+          - Check the origin guard before trusting forwarded viewer IPs.
+          - Only process scheduled jobs outside HTTP request envelopes.
+    Properties:
+      Runtime: python3.13
+      Architectures: [x86_64]
+      Handler: app.handler
+      MemorySize: 512
+      Timeout: 30
+      Role: !GetAtt AppRole.Arn
+      Code:
+        S3Bucket: !Ref CodeBucket
+        S3Key: !Ref CodeKey
+      Environment:
+        Variables:
+          TABLE_NAME: !Ref Data
+          SENDER: !Ref Sender
+          SES_REGION: !Ref SESRegion
+          ORIGIN_GUARD: !Ref OriginGuard
+      LoggingConfig:
+        LogGroup: !Ref AppLogs
+
+  Timer:
+    Type: AWS::Events::Rule
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Frequent short checks let the application evaluate local calendar dates and retry work.
+        must:
+          - Keep polling disabled for an unpublished smoke-test stack.
+    Properties:
+      ScheduleExpression: rate(5 minutes)
+      State: !If [Publish, ENABLED, DISABLED]
+      Targets:
+        - Id: WeddingTasks
+          Arn: !GetAtt App.Arn
+          Input: '{"job":"tick"}'
+          RetryPolicy:
+            MaximumEventAgeInSeconds: 300
+            MaximumRetryAttempts: 2
+
+  AllowTimer:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref App
+      Action: lambda:InvokeFunction
+      Principal: events.amazonaws.com
+      SourceArn: !GetAtt Timer.Arn
+
+  Api:
+    Type: AWS::ApiGatewayV2::Api
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Same-origin requests only, no blanket cross-origin browser access.
+        must:
+          - The origin domain remains available to CloudFront. Validate the origin guard in Lambda.
+    Properties:
+      Name: !Sub '${AWS::StackName}-http'
+      ProtocolType: HTTP
+
+  Integration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref Api
+      IntegrationType: AWS_PROXY
+      IntegrationMethod: POST
+      IntegrationUri: !Sub 'arn:${AWS::Partition}:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${App.Arn}/invocations'
+      PayloadFormatVersion: '2.0'
+      TimeoutInMillis: 30000
+
+  ApiRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref Api
+      RouteKey: ANY /api/{proxy+}
+      Target: !Sub 'integrations/${Integration}'
+
+  AllowHttp:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref App
+      Action: lambda:InvokeFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub 'arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${Api}/*/*/api/*'
+
+  Stage:
+    Type: AWS::ApiGatewayV2::Stage
+    DependsOn: [ApiRoute, AllowHttp]
+    Properties:
+      ApiId: !Ref Api
+      StageName: '$default'
+      AutoDeploy: true
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 100
+        ThrottlingRateLimit: 50
+
+  OriginAccess:
+    Type: AWS::CloudFront::OriginAccessControl
+    Properties:
+      OriginAccessControlConfig:
+        Name: !Sub '${Api}-wedding-assets'
+        OriginAccessControlOriginType: s3
+        SigningBehavior: always
+        SigningProtocol: sigv4
+
+  Viewer:
+    Type: AWS::CloudFront::Function
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Several guests may use a single CloudFront POP. Pass the real peer IP for request controls.
+        must:
+          - Overwrite viewer input. Never trust an IP supplied directly by the client.
+    Properties:
+      Name: !Sub 'wb-${Api}-viewer'
+      AutoPublish: true
+      FunctionConfig:
+        Comment: Derive viewer IP on the edge before the guarded origin request.
+        Runtime: cloudfront-js-2.0
+      FunctionCode: |
+        function handler(event) {
+          var request = event.request;
+          delete request.headers['x-wb-origin'];
+          request.headers['x-wb-viewer-ip'] = { value: event.viewer.ip };
+          return request;
+        }
+
+  BrowserHeaders:
+    Type: AWS::CloudFront::ResponseHeadersPolicy
+    Properties:
+      ResponseHeadersPolicyConfig:
+        Name: !Sub 'wb-${Api}-headers'
+        SecurityHeadersConfig:
+          ContentSecurityPolicy:
+            ContentSecurityPolicy: >-
+              default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';
+              img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self';
+              frame-ancestors 'none'; form-action 'self'; base-uri 'none'; object-src 'none'
+            Override: true
+          ContentTypeOptions: { Override: true }
+          FrameOptions: { FrameOption: DENY, Override: true }
+          ReferrerPolicy: { ReferrerPolicy: no-referrer, Override: true }
+          StrictTransportSecurity:
+            AccessControlMaxAgeSec: 31536000
+            IncludeSubdomains: false
+            Override: true
+        CustomHeadersConfig:
+          Items:
+            - Header: X-Robots-Tag
+              Value: noindex, nofollow, noarchive
+              Override: true
+            - Header: Cache-Control
+              Value: no-store, private
+              Override: true
+
+  Distribution:
+    Type: AWS::CloudFront::Distribution
+    DependsOn: Stage
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: Shared static shell, isolated dynamic requests on the same HTTPS origin.
+        must:
+          - Do not cache private API data, requests, login links or PDFs.
+          - Keep viewer authorization, never pass the viewer Host to API Gateway.
+          - Restrict the alternate name to the wildcard. Named DNS records remain on their current services.
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        IPV6Enabled: true
+        HttpVersion: http2and3
+        DefaultRootObject: index.html
+        Comment: Wedding Beats song requests
+        Aliases: !If [Publish, ['*.weddingbeats.ca'], !Ref 'AWS::NoValue']
+        ViewerCertificate: !If
+          - Publish
+          - AcmCertificateArn: !Ref CertificateArn
+            SslSupportMethod: sni-only
+            MinimumProtocolVersion: TLSv1.2_2021
+          - CloudFrontDefaultCertificate: true
+        Origins:
+          - Id: assets
+            DomainName: !GetAtt Assets.RegionalDomainName
+            OriginAccessControlId: !GetAtt OriginAccess.Id
+            S3OriginConfig:
+              OriginAccessIdentity: ''
+          - Id: gateway
+            DomainName: !Sub '${Api}.execute-api.${AWS::Region}.${AWS::URLSuffix}'
+            CustomOriginConfig:
+              OriginProtocolPolicy: https-only
+              OriginSSLProtocols: [TLSv1.2]
+              OriginReadTimeout: 35
+            OriginCustomHeaders:
+              - HeaderName: x-wb-origin
+                HeaderValue: !Ref OriginGuard
+        DefaultCacheBehavior:
+          TargetOriginId: assets
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD]
+          Compress: true
+          # AWS managed CachingDisabled keeps the release shell in sync with the API.
+          CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+          ResponseHeadersPolicyId: !Ref BrowserHeaders
+        CacheBehaviors:
+          - PathPattern: '/api/*'
+            TargetOriginId: gateway
+            ViewerProtocolPolicy: https-only
+            AllowedMethods: [GET, HEAD, OPTIONS, POST, PUT, PATCH, DELETE]
+            CachedMethods: [GET, HEAD]
+            Compress: true
+            CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+            # AWS managed AllViewerExceptHostHeader preserves Authorization.
+            OriginRequestPolicyId: b689b0a8-53d0-40ab-baf2-68738e2966ac
+            ResponseHeadersPolicyId: !Ref BrowserHeaders
+            FunctionAssociations:
+              - EventType: viewer-request
+                FunctionARN: !GetAtt Viewer.FunctionMetadata.FunctionARN
+        CustomErrorResponses:
+          - { ErrorCode: 400, ErrorCachingMinTTL: 0 }
+          - { ErrorCode: 403, ErrorCachingMinTTL: 0 }
+          - { ErrorCode: 404, ErrorCachingMinTTL: 0 }
+          - { ErrorCode: 405, ErrorCachingMinTTL: 0 }
+          - { ErrorCode: 500, ErrorCachingMinTTL: 0 }
+          - { ErrorCode: 502, ErrorCachingMinTTL: 0 }
+          - { ErrorCode: 503, ErrorCachingMinTTL: 0 }
+          - { ErrorCode: 504, ErrorCachingMinTTL: 0 }
+
+  AssetsPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref Assets
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: CloudFrontRead
+            Effect: Allow
+            Principal: { Service: cloudfront.amazonaws.com }
+            Action: s3:GetObject
+            Resource: !Sub '${Assets.Arn}/*'
+            Condition:
+              StringEquals:
+                AWS:SourceArn: !Sub 'arn:${AWS::Partition}:cloudfront::${AWS::AccountId}:distribution/${Distribution}'
+          - Sid: RequireSecureTransport
+            Effect: Deny
+            Principal: '*'
+            Action: s3:*
+            Resource: [!GetAtt Assets.Arn, !Sub '${Assets.Arn}/*']
+            Condition:
+              Bool:
+                aws:SecureTransport: 'false'
+
+  WeddingAliases:
+    Type: AWS::Route53::RecordSetGroup
+    Condition: Publish
+    DependsOn: [AssetsPolicy, AllowTimer]
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: New page names work without creating records per couple.
+        must:
+          - Preserve explicit apex, www and named records in the public zone.
+          - Verify there is no existing wildcard or dedicated requests record before publishing.
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      RecordSets:
+        - Name: '*.weddingbeats.ca.'
+          Type: A
+          AliasTarget:
+            DNSName: !GetAtt Distribution.DomainName
+            HostedZoneId: Z2FDTNDATAQYW2
+            EvaluateTargetHealth: false
+        - Name: '*.weddingbeats.ca.'
+          Type: AAAA
+          AliasTarget:
+            DNSName: !GetAtt Distribution.DomainName
+            HostedZoneId: Z2FDTNDATAQYW2
+            EvaluateTargetHealth: false
+
+Outputs:
+  SiteBucket:
+    Value: !Ref Assets
+  DistributionId:
+    Value: !Ref Distribution
+  DistributionDomain:
+    Value: !GetAtt Distribution.DomainName
+  FunctionName:
+    Value: !Ref App
+  ApiEndpoint:
+    Value: !GetAtt Api.ApiEndpoint
+  TableName:
+    Value: !Ref Data
+  PortalUrl:
+    Value: !If [Publish, 'https://requests.weddingbeats.ca/', !Sub 'https://${Distribution.DomainName}/']

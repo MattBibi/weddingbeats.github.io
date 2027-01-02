@@ -36,6 +36,7 @@ export function plannerBody(tag) {
     <p class="eyebrow">Free wedding music planner</p>
     <h1>Your day. <em>Your music.</em></h1>
     <p class="lead">Pick the songs that matter. Leave the rest to your DJ. Download a personal PDF to keep or share.</p>
+    <a class="textlink" href="/requests/" target="_blank" rel="noopener">Collect guest song requests for free ${tag}</a>
     <div class="mini" aria-hidden="true">
       <div class="disc"><span></span></div>
       <div class="label"><i>Wedding Beats</i><div id="inscription">Our wedding</div><small id="stamp">Vancouver, BC</small></div>
