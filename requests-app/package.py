@@ -21,5 +21,8 @@ with zipfile.ZipFile(target,'w') as z:
         source = (root/'backend'/module).read_bytes()
         compile(source,module,'exec')
         z.writestr(zipfile.ZipInfo(module), source, compress_type=zipfile.ZIP_DEFLATED)
+    for asset in sorted((root/'backend'/'print').iterdir()):
+        if asset.suffix in ('.jpg','.json','.ttf','.txt'):
+            z.writestr(zipfile.ZipInfo('print/'+asset.name), asset.read_bytes(), compress_type=zipfile.ZIP_DEFLATED)
 name=hashlib.sha256(target.read_bytes()).hexdigest()
 print(f'Bundle at {target}, object key wedding-requests/{name}.zip')

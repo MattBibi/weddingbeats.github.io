@@ -29,4 +29,8 @@ Access ends at the start of the date two calendar months after the wedding. Shor
 
 This version is intended for a modest wedding calendar. A page and all its entries share one conditional-write item. It rejects new additions beyond 373,000 UTF-8 bytes before reaching DynamoDB's size limit. The directory and scheduler scan the paginated table. For higher volume, split entries into separate items, index due work and shard delivery. Conditional leases prevent simultaneous workers sending the same event. As with other email services, an ambiguous timeout after acceptance can result in a duplicate on retry. Monitor delivery errors and bounced addresses. All public text is escaped. Use the private owner controls to remove unwanted requests.
 
-The typography and photo are from the existing Wedding Beats site. The QR encoder includes its licence in qr.js.
+## Keepsake design
+
+The host download and the day-after email both use `backend/keepsake.py`. The generated PDF embeds each print font and the 1983 × 793 vinyl and rings cover once. Each page has a clickable weddingbeats.ca header. Keep the fonts, their OFL licences, cover and metrics together in `backend/print/`. The build packages these assets for offline rendering in Lambda. After replacing a font, install fontTools locally and run `python3 font_metrics.py` before rebuilding. Production requires no font tooling.
+
+The web app uses the typography and photo from the existing Wedding Beats site. The QR encoder includes its licence in qr.js.
